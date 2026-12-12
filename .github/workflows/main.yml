@@ -50,6 +50,11 @@ jobs:
         port: 5500
         index-files: |
           ["index.html", "index.htm"]
+    - name: Start Django
+      run: |
+        cd directorydata_service
+        python manage.py migrate --noinput
+        python manage.py runserver --noreload &
     - name: Run tests
       run: pytest -q tests
 
